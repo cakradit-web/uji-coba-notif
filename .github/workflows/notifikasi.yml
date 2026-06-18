@@ -1,0 +1,20 @@
+name: Notifikasi Telegram Bot
+
+on: [push] 
+
+jobs:
+  kirim_pesan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Menembak API Telegram
+        uses: appleboy/telegram-action@master
+        with:
+          to: ${{ secrets.TELEGRAM_CHAT_ID }}
+          token: ${{ secrets.TELEGRAM_TOKEN }}
+          message: |
+            🚀 Wah, ada pembaruan kode baru di GitHub!
+            
+            Repositori: ${{ github.repository }}
+            User GitHub: ${{ github.actor }}
+            
+            Cek detailnya di GitHub sekarang.
